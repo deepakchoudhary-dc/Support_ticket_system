@@ -20,23 +20,30 @@ A full-stack support ticket management system with AI-powered ticket classificat
 - **Docker** and **Docker Compose** installed
 - An **Anthropic API key** (get one at [console.anthropic.com](https://console.anthropic.com/))
 
-### Run the Application
+### Run the Application (Production Guidelines)
 
-```bash
-# 1. Clone the repository
-git clone <repo-url>
-cd clootrack
+1. **Configure Environment:**
+   Copy the example environment file:
+   ```bash
+   cp .env.example .env
+   ```
+   Edit `.env` and set:
+   - `DJANGO_SECRET_KEY`: A strong, random string.
+   - `POSTGRES_PASSWORD`: Use a complex password.
+   - `ANTHROPIC_API_KEY`: Your real key from Anthropic Console.
+   - `DJANGO_DEBUG`: Set to `False` for production.
 
-# 2. Set your Anthropic API key
-export ANTHROPIC_API_KEY="your-api-key-here"    # Linux/macOS
-# OR
-set ANTHROPIC_API_KEY=your-api-key-here          # Windows CMD
-# OR
-$env:ANTHROPIC_API_KEY="your-api-key-here"       # PowerShell
+2. **Start with Docker Compose:**
+   ```bash
+   docker-compose up --build -d
+   ```
 
-# 3. Start everything
-docker-compose up --build
-```
+3. **Security Check (Important):**
+   - **Never commit `.env` to version control.**
+   - Change common default passwords for the database.
+   - Ensure `DEBUG=False` in your final environment.
+   - Restrict `DJANGO_ALLOWED_HOSTS` to your actual domains.
+
 
 The app will be available at:
 - **Frontend:** http://localhost:3000
